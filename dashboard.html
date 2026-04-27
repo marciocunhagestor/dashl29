@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PFS L29 — Dashboard Meta Ads · Especialista em Lançamentos</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:        #070b14;
+      --card:      #0d1321;
+      --card2:     #111827;
+      --border:    rgba(255,255,255,0.06);
+      --primary:   #6366f1;
+      --primary-l: #818cf8;
+      --green:     #10b981;
+      --green-l:   #34d399;
+      --red:       #ef4444;
+      --amber:     #f59e0b;
+      --blue:      #3b82f6;
+      --purple:    #a855f7;
+      --text:      #f1f5f9;
+      --muted:     #64748b;
+      --dim:       #94a3b8;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: linear-gradient(135deg, #0d1321 0%, #111827 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 32px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+    }
+    .header-inner {
+      max-width: 1600px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .header-left { display: flex; align-items: center; gap: 14px; }
+    .logo {
+      width: 46px; height: 46px;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 900; color: #fff;
+      flex-shrink: 0;
+    }
+    .header-title { font-size: 19px; font-weight: 800; }
+    .header-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 12px; border-radius: 20px;
+      font-size: 12px; font-weight: 600;
+    }
+    .badge-v { background: rgba(99,102,241,.15); color: var(--primary-l); border: 1px solid rgba(99,102,241,.25); }
+    .badge-g { background: rgba(16,185,129,.15); color: var(--green-l); border: 1px solid rgba(16,185,129,.25); }
+    .badge-a { background: rgba(245,158,11,.15); color: var(--amber); border: 1px solid rgba(245,158,11,.25); }
+    .badge-r { background: rgba(239,68,68,.15); color: #f87171; border: 1px solid rgba(239,68,68,.25); }
+
+    /* ── MAIN ── */
+    .main { max-width: 1600px; margin: 0 auto; padding: 28px 32px; }
+
+    /* ── SECTION ── */
+    .section { margin-bottom: 36px; }
+    .sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .sec-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; font-size: 16px;
+    }
+    .sec-title { font-size: 17px; font-weight: 700; }
+    .sec-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* ── GRIDS ── */
+    .g4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+    .g3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    .g2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; }
+    .g21 { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .2s, transform .2s;
+    }
+    .card:hover { border-color: rgba(255,255,255,.1); transform: translateY(-1px); }
+    .glow-v::before  { content:''; position:absolute; top:0;left:0; width:100%;height:2px; background:linear-gradient(90deg,#6366f1,#a855f7); }
+    .glow-g::before  { content:''; position:absolute; top:0;left:0; width:100%;height:2px; background:linear-gradient(90deg,#10b981,#34d399); }
+    .glow-r::before  { content:''; position:absolute; top:0;left:0; width:100%;height:2px; background:linear-gradient(90deg,#ef4444,#f97316); }
+    .glow-a::before  { content:''; position:absolute; top:0;left:0; width:100%;height:2px; background:linear-gradient(90deg,#f59e0b,#fbbf24); }
+    .glow-b::before  { content:''; position:absolute; top:0;left:0; width:100%;height:2px; background:linear-gradient(90deg,#3b82f6,#60a5fa); }
+    .glow-p::before  { content:''; position:absolute; top:0;left:0; width:100%;height:2px; background:linear-gradient(90deg,#a855f7,#ec4899); }
+
+    /* ── KPI ── */
+    .kpi-label {
+      font-size: 11px; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .08em;
+      margin-bottom: 8px;
+    }
+    .kpi-val {
+      font-size: 30px; font-weight: 900; letter-spacing: -.03em;
+      line-height: 1; margin-bottom: 6px;
+    }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+    .kpi-icon {
+      position: absolute; top: 20px; right: 20px;
+      width: 38px; height: 38px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+
+    /* ── CHART ── */
+    .chart-title { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+    .chart-sub { font-size: 11px; color: var(--muted); margin-bottom: 16px; }
+    .chart-wrap { position: relative; }
+
+    /* ── RANK ── */
+    .rank-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 0; border-bottom: 1px solid var(--border);
+    }
+    .rank-item:last-child { border-bottom: none; }
+    .rank-num {
+      width: 26px; height: 26px; border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800; flex-shrink: 0;
+    }
+    .rn1 { background: rgba(251,191,36,.2); color: #fbbf24; }
+    .rn2 { background: rgba(148,163,184,.15); color: #94a3b8; }
+    .rn3 { background: rgba(205,127,50,.15); color: #cd7f32; }
+    .rn4 { background: rgba(99,102,241,.08); color: var(--muted); }
+    .rank-info { flex: 1; min-width: 0; }
+    .rank-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rank-desc { font-size: 11px; color: var(--muted); margin-top: 1px; }
+    .progress { height: 5px; background: rgba(255,255,255,.06); border-radius: 3px; margin-top: 4px; }
+    .progress-fill { height: 100%; border-radius: 3px; }
+    .rank-val { font-size: 14px; font-weight: 800; flex-shrink: 0; }
+
+    /* ── PHASE CARD ── */
+    .phase-box {
+      padding: 16px; border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .phase-box:last-child { margin-bottom: 0; }
+    .phase-title {
+      font-size: 11px; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .08em;
+      margin-bottom: 12px;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .phase-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.04);
+      font-size: 12px;
+    }
+    .phase-row:last-child { border-bottom: none; }
+    .pr-label { color: var(--muted); }
+    .pr-val { color: var(--text); font-weight: 700; }
+
+    /* ── TABLE ── */
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    thead tr { background: rgba(255,255,255,.03); border-bottom: 1px solid var(--border); }
+    th {
+      padding: 11px 14px; text-align: left;
+      font-size: 10.5px; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .08em; white-space: nowrap;
+    }
+    td {
+      padding: 13px 14px; border-bottom: 1px solid rgba(255,255,255,.04);
+      color: var(--dim); white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,.015); }
+    .td-name { color: var(--text); font-weight: 600; }
+    .td-hi { color: var(--text); font-weight: 700; }
+    .c-green { color: var(--green-l); font-weight: 700; }
+    .c-amber { color: var(--amber); font-weight: 700; }
+    .c-red { color: var(--red); font-weight: 700; }
+    .c-muted { color: var(--muted); font-weight: 600; }
+
+    /* ── TAGS ── */
+    .tag {
+      display: inline-flex; align-items: center;
+      padding: 3px 8px; border-radius: 6px;
+      font-size: 11px; font-weight: 600;
+    }
+    .t-i { background: rgba(99,102,241,.15); color: var(--primary-l); }
+    .t-v { background: rgba(16,185,129,.15); color: var(--green-l); }
+    .t-q { background: rgba(239,68,68,.15); color: #f87171; }
+    .t-f { background: rgba(59,130,246,.15); color: #60a5fa; }
+    .t-a { background: rgba(168,85,247,.15); color: #c084fc; }
+    .t-adv { background: rgba(245,158,11,.15); color: var(--amber); }
+
+    /* ── ALERTS ── */
+    .alert {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 14px 16px; border-radius: 12px; margin-bottom: 10px;
+    }
+    .alert:last-child { margin-bottom: 0; }
+    .al-g { background: rgba(16,185,129,.07); border: 1px solid rgba(16,185,129,.2); }
+    .al-r { background: rgba(239,68,68,.07); border: 1px solid rgba(239,68,68,.2); }
+    .al-a { background: rgba(245,158,11,.07); border: 1px solid rgba(245,158,11,.2); }
+    .al-b { background: rgba(59,130,246,.07); border: 1px solid rgba(59,130,246,.2); }
+    .al-v { background: rgba(99,102,241,.07); border: 1px solid rgba(99,102,241,.2); }
+    .al-icon { font-size: 18px; flex-shrink: 0; line-height: 1.4; }
+    .al-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .al-body { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+    /* ── CHECKLIST ── */
+    .check-item { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+    .check-item:last-child { margin-bottom: 0; }
+    .check-dot {
+      width: 20px; height: 20px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; flex-shrink: 0; margin-top: 1px;
+    }
+    .check-text { font-size: 13px; color: var(--dim); line-height: 1.55; }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.1); border-radius: 3px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1200px) {
+      .g4 { grid-template-columns: repeat(2,1fr); }
+      .g3 { grid-template-columns: repeat(2,1fr); }
+      .g21 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .main { padding: 16px; }
+      .header { padding: 14px 16px; }
+      .g4,.g3,.g2,.g21 { grid-template-columns: 1fr; }
+      .kpi-val { font-size: 26px; }
+    }
+
+    /* ── ANIM ── */
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(12px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .an { animation: fadeUp .45s ease forwards; }
+    .d1 { animation-delay:.08s; }
+    .d2 { animation-delay:.16s; }
+    .d3 { animation-delay:.24s; }
+    .d4 { animation-delay:.32s; }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     HEADER
+════════════════════════════════════════ -->
+<header class="header">
+  <div class="header-inner">
+    <div class="header-left">
+      <div class="logo">M</div>
+      <div>
+        <div class="header-title">PFS · Lançamento #29 — Meta Ads Dashboard</div>
+        <div class="header-sub">Período: 16 Out 2025 – 23 Abr 2026 · 7 campanhas analisadas</div>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge badge-v">📦 7 Campanhas</span>
+      <span class="badge badge-g">💰 R$13.250 Investidos</span>
+      <span class="badge badge-a">🛒 107 Conversões</span>
+      <span class="badge badge-r">📈 ROAS 0.49x</span>
+    </div>
+  </div>
+</header>
+
+<!-- ════════════════════════════════════════
+     MAIN
+════════════════════════════════════════ -->
+<main class="main">
+
+  <!-- ── KPIs PRINCIPAIS ── -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-icon" style="background:rgba(99,102,241,.12)">📊</div>
+      <div>
+        <div class="sec-title">Visão Geral do Lançamento L29</div>
+        <div class="sec-desc">Performance consolidada · Out/2025 – Abr/2026</div>
+      </div>
+    </div>
+
+    <div class="g4">
+      <div class="card glow-v an">
+        <div class="kpi-icon" style="background:rgba(99,102,241,.12)">💸</div>
+        <div class="kpi-label">Total Investido</div>
+        <div class="kpi-val">R$13.250</div>
+        <div class="kpi-sub">7 campanhas · Out–Nov/25</div>
+      </div>
+      <div class="card glow-g an d1">
+        <div class="kpi-icon" style="background:rgba(16,185,129,.12)">🛒</div>
+        <div class="kpi-label">Total de Compras</div>
+        <div class="kpi-val">107</div>
+        <div class="kpi-sub">Pixel: fb_pixel_purchase</div>
+      </div>
+      <div class="card glow-a an d2">
+        <div class="kpi-icon" style="background:rgba(245,158,11,.12)">📈</div>
+        <div class="kpi-label">ROAS Geral</div>
+        <div class="kpi-val" style="color:var(--amber)">0.49x</div>
+        <div class="kpi-sub" style="color:#f87171">Abaixo do break-even (1.0x)</div>
+      </div>
+      <div class="card glow-r an d3">
+        <div class="kpi-icon" style="background:rgba(239,68,68,.12)">🎯</div>
+        <div class="kpi-label">CPA Médio</div>
+        <div class="kpi-val">R$124</div>
+        <div class="kpi-sub">Custo por aquisição</div>
+      </div>
+    </div>
+
+    <div class="g4" style="margin-top:14px">
+      <div class="card an">
+        <div class="kpi-label">👁️ Alcance Total</div>
+        <div class="kpi-val" style="font-size:24px">74.524</div>
+        <div class="kpi-sub">Pessoas únicas alcançadas</div>
+      </div>
+      <div class="card an d1">
+        <div class="kpi-label">📢 Impressões</div>
+        <div class="kpi-val" style="font-size:24px">213.295</div>
+        <div class="kpi-sub">Freq. média: 2.86×</div>
+      </div>
+      <div class="card an d2">
+        <div class="kpi-label">🖱️ Cliques no Link</div>
+        <div class="kpi-val" style="font-size:24px">2.201</div>
+        <div class="kpi-sub">CTR médio: 1.03%</div>
+      </div>
+      <div class="card an d3">
+        <div class="kpi-label">📄 Visitas à LP</div>
+        <div class="kpi-val" style="font-size:24px">1.658</div>
+        <div class="kpi-sub">Conv. visita→compra: 6.5%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── RANKING ── -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-icon" style="background:rgba(251,191,36,.12)">🏆</div>
+      <div>
+        <div class="sec-title">Ranking de Campanhas</div>
+        <div class="sec-desc">Melhores e piores performers por ROAS, CPA e Volume</div>
+      </div>
+    </div>
+
+    <div class="g3">
+      <!-- ROAS -->
+      <div class="card glow-g">
+        <div class="chart-title">🥇 Ranking por ROAS</div>
+        <div class="chart-sub">Retorno sobre investimento publicitário</div>
+
+        <div class="rank-item">
+          <div class="rank-num rn1">1</div>
+          <div class="rank-info">
+            <div class="rank-name">Vendas – Abandono</div>
+            <div class="rank-desc">Retargeting · ABO · Fase Vendas</div>
+            <div class="progress"><div class="progress-fill" style="width:100%;background:linear-gradient(90deg,#10b981,#34d399)"></div></div>
+          </div>
+          <div class="rank-val c-green">5.65×</div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-num rn2">2</div>
+          <div class="rank-info">
+            <div class="rank-name">Teste de Páginas</div>
+            <div class="rank-desc">Ingresso · CBO · 23 compras</div>
+            <div class="progress"><div class="progress-fill" style="width:10.5%;background:#94a3b8"></div></div>
+          </div>
+          <div class="rank-val c-amber">0.59×</div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-num rn3">3</div>
+          <div class="rank-info">
+            <div class="rank-name">Teste de Criativos</div>
+            <div class="rank-desc">Ingresso · ABO · 43 compras</div>
+            <div class="progress"><div class="progress-fill" style="width:9.8%;background:#cd7f32"></div></div>
+          </div>
+          <div class="rank-val c-amber">0.56×</div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-num rn4">4</div>
+          <div class="rank-info">
+            <div class="rank-name">P-F Página V2</div>
+            <div class="rank-desc">Ingresso · CBO · 30 compras</div>
+            <div class="progress"><div class="progress-fill" style="width:5.4%;background:rgba(99,102,241,.6)"></div></div>
+          </div>
+          <div class="rank-val c-red">0.30×</div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-num" style="background:rgba(239,68,68,.1);color:#f87171;width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0">⚠</div>
+          <div class="rank-info">
+            <div class="rank-name">P-F Página V3</div>
+            <div class="rank-desc">Ingresso · CBO · 1 compra</div>
+            <div class="progress"><div class="progress-fill" style="width:0.02%;background:#ef4444"></div></div>
+          </div>
+          <div class="rank-val c-red">0.001×</div>
+        </div>
+      </div>
+
+      <!-- CPA -->
+      <div class="card glow-b">
+        <div class="chart-title">💰 Ranking por CPA</div>
+        <div class="chart-sub">Menor custo por conversão = melhor</div>
+
+        <div class="rank-item">
+          <div class="rank-num rn1">1</div>
+          <div class="rank-info">
+            <div class="rank-name">Teste de Páginas</div>
+            <div class="rank-desc">Ingresso · CBO · 23 compras</div>
+            <div class="progress"><div class="progress-fill" style="width:9.9%;background:linear-gradient(90deg,#10b981,#34d399)"></div></div>
+          </div>
+          <div class="rank-val c-green">R$59</div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-num rn2">2</div>
+          <div class="rank-info">
+            <div class="rank-name">Teste de Criativos</div>
+            <div class="rank-desc">Ingresso · ABO · 43 compras</div>
+            <div class="progress"><div class="progress-fill" style="width:13.7%;background:#10b981aa"></div></div>
+          </div>
+          <div class="rank-val c-green">R$82</div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-num rn3">3</div>
+          <div class="rank-info">
+            <div class="rank-name">P-F V2 ADV+</div>
+            <div class="rank-desc">Ingresso · Advantage+ · 5 compras</div>
+            <div class="progress"><div class="progress-fill" style="width:16.2%;background:#f59e0baa"></div></div>
+          </div>
+          <div class="rank-val c-amber">R$97</div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-num rn4">4</div>
+          <div class="rank-info">
+            <div class="rank-name">Vendas – Abandono</div>
+            <div class="rank-desc">Retargeting · ABO · Fase Vendas</div>
+            <div class="progress"><div class="progress-fill" style="width:28.5%;background:#f59e0baa"></div></div>
+          </div>
+          <div class="rank-val c-amber">R$171</div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-num" style="background:rgba(239,68,68,.1);color:#f87171;width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0">⚠</div>
+          <div class="rank-info">
+            <div class="rank-name">Audiência Quente</div>
+            <div class="rank-desc">Retargeting Ingresso · CBO · 3 compras</div>
+            <div class="progress"><div class="progress-fill" style="width:85.5%;background:linear-gradient(90deg,#ef4444,#f97316)"></div></div>
+          </div>
+          <div class="rank-val c-red">R$511</div>
+        </div>
+      </div>
+
+      <!-- VOLUME -->
+      <div class="card glow-v">
+        <div class="chart-title">📦 Ranking por Volume</div>
+        <div class="chart-sub">Maior número de compras geradas</div>
+
+        <div class="rank-item">
+          <div class="rank-num rn1">1</div>
+          <div class="rank-info">
+            <div class="rank-name">Teste de Criativos</div>
+            <div class="rank-desc">R$3.534 investidos</div>
+            <div class="progress"><div class="progress-fill" style="width:100%;background:linear-gradient(90deg,#6366f1,#a855f7)"></div></div>
+          </div>
+          <div class="rank-val" style="color:var(--primary-l)">43</div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-num rn2">2</div>
+          <div class="rank-info">
+            <div class="rank-name">P-F Página V2</div>
+            <div class="rank-desc">R$5.401 investidos</div>
+            <div class="progress"><div class="progress-fill" style="width:69.8%;background:#94a3b8aa"></div></div>
+          </div>
+          <div class="rank-val" style="color:#94a3b8">30</div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-num rn3">3</div>
+          <div class="rank-info">
+            <div class="rank-name">Teste de Páginas</div>
+            <div class="rank-desc">R$1.356 investidos</div>
+            <div class="progress"><div class="progress-fill" style="width:53.5%;background:#cd7f32aa"></div></div>
+          </div>
+          <div class="rank-val" style="color:#cd7f32">23</div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-num rn4">4</div>
+          <div class="rank-info">
+            <div class="rank-name">P-F V2 ADV+</div>
+            <div class="rank-desc">R$485 investidos</div>
+            <div class="progress"><div class="progress-fill" style="width:11.6%;background:rgba(99,102,241,.5)"></div></div>
+          </div>
+          <div class="rank-val c-muted">5</div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-num rn4">5</div>
+          <div class="rank-info">
+            <div class="rank-name">Audiência Quente</div>
+            <div class="rank-desc">R$1.534 investidos</div>
+            <div class="progress"><div class="progress-fill" style="width:7%;background:rgba(239,68,68,.5)"></div></div>
+          </div>
+          <div class="rank-val c-red">3</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CRIATIVOS ── -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-icon" style="background:rgba(251,191,36,.12)">🎨</div>
+      <div>
+        <div class="sec-title">Análise de Criativos</div>
+        <div class="sec-desc">Performance por abordagem criativa · ThruPlay rate, CTR, conversão LP→venda, eficiência e engajamento</div>
+      </div>
+    </div>
+
+    <!-- HERO: Melhor + Pior -->
+    <div class="g2" style="margin-bottom:14px">
+
+      <div class="card glow-g">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
+          <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#10b981,#34d399);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">🏆</div>
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">🥇 Melhor Criativo · Score 75/100</div>
+            <div style="font-size:18px;font-weight:800;color:var(--text);margin-top:2px">P-F V2 ADV+ (Advantage+)</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px">Maior retenção de vídeo · melhor engajamento geral · CPA competitivo</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px">
+          <div style="text-align:center;padding:12px;background:rgba(16,185,129,.08);border-radius:10px;border:1px solid rgba(16,185,129,.15)">
+            <div style="font-size:22px;font-weight:800;color:var(--green-l)">4.22%</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px">ThruPlay Rate</div>
+            <div style="font-size:10px;color:var(--green-l);margin-top:1px">🥇 Maior do L29</div>
+          </div>
+          <div style="text-align:center;padding:12px;background:rgba(16,185,129,.08);border-radius:10px;border:1px solid rgba(16,185,129,.15)">
+            <div style="font-size:22px;font-weight:800;color:var(--green-l)">1.26%</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px">CTR Link</div>
+            <div style="font-size:10px;color:var(--green-l);margin-top:1px">2º maior</div>
+          </div>
+          <div style="text-align:center;padding:12px;background:rgba(16,185,129,.08);border-radius:10px;border:1px solid rgba(16,185,129,.15)">
+            <div style="font-size:22px;font-weight:800;color:var(--green-l)">8.77%</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px">Conv LP→Venda</div>
+            <div style="font-size:10px;color:var(--green-l);margin-top:1px">2º maior</div>
+          </div>
+        </div>
+        <div class="alert al-b" style="margin:0">
+          <div class="al-icon">💡</div>
+          <div>
+            <div class="al-title">O criativo é forte — o problema foi o budget insuficiente</div>
+            <div class="al-body">ADV+ teve os melhores indicadores de vídeo do L29 (ThruPlay 4.22×, 200× maior que o pior). Com apenas R$485 de budget não houve escala. Para o L32, use este criativo em ABO com budget ≥R$2.000 para validar se o desempenho se mantém em escala.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card glow-r">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
+          <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#ef4444,#f97316);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">💀</div>
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">⚠️ Pior Criativo · Score 9/100</div>
+            <div style="font-size:18px;font-weight:800;color:var(--text);margin-top:2px">P-F Página V3</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px">Falhou em todas as métricas de criativo · CPM mais caro do lançamento</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px">
+          <div style="text-align:center;padding:12px;background:rgba(239,68,68,.08);border-radius:10px;border:1px solid rgba(239,68,68,.15)">
+            <div style="font-size:22px;font-weight:800;color:var(--red)">0.02%</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px">ThruPlay Rate</div>
+            <div style="font-size:10px;color:var(--red);margin-top:1px">💀 Menor do L29</div>
+          </div>
+          <div style="text-align:center;padding:12px;background:rgba(239,68,68,.08);border-radius:10px;border:1px solid rgba(239,68,68,.15)">
+            <div style="font-size:22px;font-weight:800;color:var(--red)">R$597</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px">Custo/ThruPlay</div>
+            <div style="font-size:10px;color:var(--red);margin-top:1px">Vs R$1,69 do melhor</div>
+          </div>
+          <div style="text-align:center;padding:12px;background:rgba(239,68,68,.08);border-radius:10px;border:1px solid rgba(239,68,68,.15)">
+            <div style="font-size:22px;font-weight:800;color:var(--red)">R$96,25</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px">CPM</div>
+            <div style="font-size:10px;color:var(--red);margin-top:1px">Mais caro do L29</div>
+          </div>
+        </div>
+        <div class="alert al-r" style="margin:0">
+          <div class="al-icon">🚨</div>
+          <div>
+            <div class="al-title">Descontinuar imediatamente — Página V3 e criativo associado</div>
+            <div class="al-body">Apenas 1 ThruPlay em 6.212 impressões. O vídeo não prende atenção em nenhuma etapa. CPM de R$96 (maior do lançamento) indica que o algoritmo penalizou este criativo por irrelevância. Não utilize no L32 em nenhuma configuração.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCORE + RADAR -->
+    <div class="g2" style="margin-bottom:14px">
+      <div class="card">
+        <div class="chart-title">🎯 Score Composto de Criativo (0–100)</div>
+        <div class="chart-sub">Média ponderada: ThruPlay% · CTR · Conv LP→Venda · Eficiência CPA · Engajamento geral</div>
+        <div class="chart-wrap" style="height:270px"><canvas id="creativeScoreChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="chart-title">🕸️ Radar Multidimensional — Top 3 vs Pior Criativo</div>
+        <div class="chart-sub">5 dimensões normalizadas 0–100 · ADV+ · Vendas · Teste Páginas · Quente (pior)</div>
+        <div class="chart-wrap" style="height:270px"><canvas id="radarChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- THRUPLAY + LP CONV -->
+    <div class="g2" style="margin-bottom:14px">
+      <div class="card">
+        <div class="chart-title">▶️ Taxa de ThruPlay por Criativo (%)</div>
+        <div class="chart-sub">ThruPlays ÷ Impressões · mede retenção e qualidade do vídeo · maior = melhor</div>
+        <div class="chart-wrap" style="height:240px"><canvas id="thruplayChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="chart-title">🔁 Conversão LP → Venda por Criativo (%)</div>
+        <div class="chart-sub">Compras ÷ Visitas LP · mede alinhamento criativo-oferta-público · maior = melhor</div>
+        <div class="chart-wrap" style="height:240px"><canvas id="lpConvChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- TABELA DE MÉTRICAS DE CRIATIVO -->
+    <div class="card" style="padding:0;margin-bottom:14px">
+      <div style="padding:18px 20px 0">
+        <div class="chart-title">📊 Métricas Completas de Criativo — Ranking por Score</div>
+        <div class="chart-sub" style="margin-bottom:14px">Ordenado por Score Composto · verde ≥60 · amarelo ≥40 · vermelho &lt;40</div>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Criativo / Campanha</th>
+              <th>Fase</th>
+              <th>ThruPlay %</th>
+              <th>Custo/ThruPlay</th>
+              <th>CTR Link %</th>
+              <th>Taxa LP Load</th>
+              <th>Conv LP→Venda %</th>
+              <th>CPC R$</th>
+              <th>CPM R$</th>
+              <th>Score /100</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-size:16px">🥇</td>
+              <td class="td-name">P-F V2 ADV+ (Advantage+)</td>
+              <td><span class="tag t-i">Ingresso</span></td>
+              <td class="c-green">4.22%</td>
+              <td class="c-green">R$1,91</td>
+              <td class="c-green">1.26%</td>
+              <td>75.0%</td>
+              <td class="c-green">8.77%</td>
+              <td>R$6,39</td>
+              <td>R$80,69</td>
+              <td><span style="display:inline-flex;align-items:center;gap:6px"><span style="font-size:15px;font-weight:800;color:var(--green-l)">75</span><span style="height:6px;width:75px;background:linear-gradient(90deg,#10b981,#34d399);border-radius:3px;display:inline-block"></span></span></td>
+            </tr>
+            <tr>
+              <td style="font-size:16px">🥈</td>
+              <td class="td-name">Vendas – Abandono</td>
+              <td><span class="tag t-v">Vendas</span></td>
+              <td>2.45%</td>
+              <td>R$3,13</td>
+              <td class="c-green">2.00%</td>
+              <td>77.5%</td>
+              <td>2.90%</td>
+              <td>R$3,83</td>
+              <td>R$76,83</td>
+              <td><span style="display:inline-flex;align-items:center;gap:6px"><span style="font-size:15px;font-weight:800;color:var(--green-l)">70</span><span style="height:6px;width:70px;background:linear-gradient(90deg,#10b981,#34d399);border-radius:3px;display:inline-block"></span></span></td>
+            </tr>
+            <tr>
+              <td style="font-size:16px">🥉</td>
+              <td class="td-name">Teste de Páginas</td>
+              <td><span class="tag t-i">Ingresso</span></td>
+              <td>3.04%</td>
+              <td class="c-green">R$1,69</td>
+              <td>1.06%</td>
+              <td>64.5%</td>
+              <td class="c-green">12.78%</td>
+              <td>R$4,86</td>
+              <td>R$51,44</td>
+              <td><span style="display:inline-flex;align-items:center;gap:6px"><span style="font-size:15px;font-weight:800;color:var(--green-l)">66</span><span style="height:6px;width:66px;background:linear-gradient(90deg,#10b981,#34d399);border-radius:3px;display:inline-block"></span></span></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td class="td-name">P-F Página V2 (Broad)</td>
+              <td><span class="tag t-i">Ingresso</span></td>
+              <td>3.52%</td>
+              <td>R$2,52</td>
+              <td class="c-amber">1.25%</td>
+              <td>72.0%</td>
+              <td>5.47%</td>
+              <td>R$7,10</td>
+              <td>R$88,97</td>
+              <td><span style="display:inline-flex;align-items:center;gap:6px"><span style="font-size:15px;font-weight:800;color:var(--amber)">60</span><span style="height:6px;width:60px;background:linear-gradient(90deg,#f59e0b,#fbbf24);border-radius:3px;display:inline-block"></span></span></td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td class="td-name">Teste de Criativos (ABO)</td>
+              <td><span class="tag t-i">Ingresso</span></td>
+              <td>1.78%</td>
+              <td>R$2,57</td>
+              <td>0.92%</td>
+              <td>80.1%</td>
+              <td>7.57%</td>
+              <td>R$4,98</td>
+              <td>R$45,76</td>
+              <td><span style="display:inline-flex;align-items:center;gap:6px"><span style="font-size:15px;font-weight:800;color:var(--amber)">45</span><span style="height:6px;width:45px;background:linear-gradient(90deg,#f59e0b,#fbbf24);border-radius:3px;display:inline-block"></span></span></td>
+            </tr>
+            <tr>
+              <td style="color:var(--red)">⚠️</td>
+              <td class="td-name">Audiência Quente (Retargeting Ingresso)</td>
+              <td><span class="tag t-i">Ingresso</span></td>
+              <td class="c-amber">1.39%</td>
+              <td class="c-red">R$3,42</td>
+              <td class="c-red">0.71%</td>
+              <td>81.7%</td>
+              <td class="c-red">1.60%</td>
+              <td>R$6,67</td>
+              <td>R$47,45</td>
+              <td><span style="display:inline-flex;align-items:center;gap:6px"><span style="font-size:15px;font-weight:800;color:var(--red)">10</span><span style="height:6px;width:10px;background:linear-gradient(90deg,#ef4444,#f97316);border-radius:3px;display:inline-block"></span></span></td>
+            </tr>
+            <tr>
+              <td style="font-size:16px">💀</td>
+              <td class="td-name">P-F Página V3</td>
+              <td><span class="tag t-i">Ingresso</span></td>
+              <td class="c-red">0.02%</td>
+              <td class="c-red">R$597,93</td>
+              <td>0.92%</td>
+              <td>84.2%</td>
+              <td class="c-red">2.08%</td>
+              <td>R$10,49</td>
+              <td class="c-red">R$96,25</td>
+              <td><span style="display:inline-flex;align-items:center;gap:6px"><span style="font-size:15px;font-weight:800;color:var(--red)">9</span><span style="height:6px;width:9px;background:linear-gradient(90deg,#ef4444,#f97316);border-radius:3px;display:inline-block"></span></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- INSIGHTS DE CRIATIVOS -->
+    <div class="g2">
+      <div>
+        <div class="alert al-g">
+          <div class="al-icon">🎬</div>
+          <div>
+            <div class="al-title">ADV+: melhor criativo em retenção de vídeo (Score 75)</div>
+            <div class="al-body">ThruPlay rate de 4.22% — 3× acima da média do lançamento (2.26%). O criativo mantém as pessoas assistindo até o final. CTR de 1.26% e conversão LP de 8.77% confirmam que todo o funil do criativo funciona. Para o L32: escale com budget ≥R$2.000 em ABO amplo.</div>
+          </div>
+        </div>
+        <div class="alert al-g">
+          <div class="al-icon">📄</div>
+          <div>
+            <div class="al-title">Criativo de Páginas: maior conversão LP→Venda (12.78%)</div>
+            <div class="al-body">1 em cada 8 visitantes que viram a LP do "Teste de Páginas" comprou. É a maior taxa de conversão do lançamento, aliada ao menor custo por ThruPlay (R$1,69). Este criativo tem eficiência comprovada para o público de Ingresso e deve ser o principal do L32.</div>
+          </div>
+        </div>
+        <div class="alert al-b">
+          <div class="al-icon">🔥</div>
+          <div>
+            <div class="al-title">Criativo de Vendas (Abandono): maior hook — CTR 2.00%</div>
+            <div class="al-body">A mensagem de urgência/oferta direta do criativo de Vendas gerou o maior CTR link (2.00%) e CTR geral (2.32%) de todo o lançamento. Elementos de urgência funcionam muito bem como hook. Para o L32, considere usar esse tipo de chamada no meio e fundo do funil, não apenas no fechamento.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="alert al-r">
+          <div class="al-icon">🚫</div>
+          <div>
+            <div class="al-title">P-F PgV3: criativo com menor retenção (0.02% ThruPlay)</div>
+            <div class="al-body">Apenas 1 pessoa assistiu o vídeo até o final em 6.212 exibições. O algoritmo do Meta interpretou isso como conteúdo irrelevante e elevou o CPM para R$96 (maior do L29), criando um loop de custo crescente e zero performance. O criativo deve ser descartado permanentemente.</div>
+          </div>
+        </div>
+        <div class="alert al-r">
+          <div class="al-icon">😶</div>
+          <div>
+            <div class="al-title">Criativo Quente: pior taxa LP→Venda (1.60%)</div>
+            <div class="al-body">O criativo de Ingresso usado na campanha "Audiência Quente" converteu apenas 1.6% das visitas à LP em vendas — o pior do lançamento. Público quente recebeu mensagem de topo de funil (educativo), sem urgência ou oferta clara. O criativo não estava alinhado ao estágio de consciência desse público.</div>
+          </div>
+        </div>
+        <div class="alert al-a">
+          <div class="al-icon">ℹ️</div>
+          <div>
+            <div class="al-title">Para análise de criativos individuais (anúncio a anúncio)</div>
+            <div class="al-body">Este relatório é nível campanha. Para ver a performance de cada vídeo/imagem individualmente, exporte no Meta Ads Manager com nível "Anúncio" e ative as colunas: Nome do anúncio, Miniatura, ThruPlay rate, CTR por anúncio e CPA por anúncio.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TOP CRIATIVOS: IMAGEM vs VÍDEO ── -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-icon" style="background:rgba(168,85,247,.12)">🎯</div>
+      <div>
+        <div class="sec-title">Top 5 Criativos por Formato — Vídeo & Imagem</div>
+        <div class="sec-desc">Dados reais por anúncio · Out–Nov/2025 · agregado por nome de criativo em todas as campanhas do L29</div>
+      </div>
+    </div>
+
+    <div class="g2">
+
+      <!-- ══ COLUNA VÍDEO ══ -->
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;padding:10px 14px;background:rgba(59,130,246,.07);border-radius:10px;border:1px solid rgba(59,130,246,.18)">
+          <span style="font-size:20px">🎬</span>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:800;color:#60a5fa">Top 5 — Criativos de Vídeo</div>
+            <div style="font-size:11px;color:var(--muted)">Ordenados por compras totais · dados agregados por nome de criativo em todas as campanhas</div>
+          </div>
+        </div>
+
+        <!-- V1 -->
+        <div class="card glow-g" style="margin-bottom:8px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+            <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#10b981,#34d399);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">🥇</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13px;font-weight:800;color:var(--text)">VD002_vtc_Imersão_L29_2dias</div>
+              <div style="font-size:10px;color:var(--muted);margin-top:1px">Ingresso · usado em 6+ campanhas · maior volume de compras do L29</div>
+            </div>
+            <span class="tag" style="background:rgba(59,130,246,.15);color:#60a5fa;flex-shrink:0">🎬 Vídeo</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px">
+            <div style="text-align:center;padding:7px 4px;background:rgba(16,185,129,.08);border-radius:7px;border:1px solid rgba(16,185,129,.15)">
+              <div style="font-size:16px;font-weight:900;color:var(--green-l)">27</div>
+              <div style="font-size:10px;color:var(--muted)">Compras</div>
+              <div style="font-size:9px;color:var(--green-l)">🥇 vídeo</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(16,185,129,.08);border-radius:7px;border:1px solid rgba(16,185,129,.15)">
+              <div style="font-size:16px;font-weight:900;color:var(--green-l)">R$128</div>
+              <div style="font-size:10px;color:var(--muted)">CPA</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(16,185,129,.08);border-radius:7px;border:1px solid rgba(16,185,129,.15)">
+              <div style="font-size:16px;font-weight:900;color:var(--green-l)">1.47%</div>
+              <div style="font-size:10px;color:var(--muted)">CTR</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(16,185,129,.08);border-radius:7px;border:1px solid rgba(16,185,129,.15)">
+              <div style="font-size:16px;font-weight:900;color:var(--green-l)">2.54%</div>
+              <div style="font-size:10px;color:var(--muted)">ThruPlay75</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);padding:7px 9px;background:rgba(16,185,129,.05);border-radius:7px;border-left:3px solid #10b981">
+            <strong style="color:var(--text)">L32:</strong> Criativo ancião do L29 — gerou mais compras que qualquer outro vídeo. Manter e escalar com rotação de copy.
+          </div>
+        </div>
+
+        <!-- V2 -->
+        <div class="card glow-b" style="margin-bottom:8px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+            <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#3b82f6,#60a5fa);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">🥈</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13px;font-weight:800;color:var(--text)">VD010_vtc_Imersão_L29</div>
+              <div style="font-size:10px;color:var(--muted);margin-top:1px">Ingresso · Teste Criativos + P-F PgV2 · melhor CPA de vídeo</div>
+            </div>
+            <span class="tag" style="background:rgba(59,130,246,.15);color:#60a5fa;flex-shrink:0">🎬 Vídeo</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px">
+            <div style="text-align:center;padding:7px 4px;background:rgba(59,130,246,.08);border-radius:7px;border:1px solid rgba(59,130,246,.15)">
+              <div style="font-size:16px;font-weight:900;color:#60a5fa">8</div>
+              <div style="font-size:10px;color:var(--muted)">Compras</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(59,130,246,.08);border-radius:7px;border:1px solid rgba(59,130,246,.15)">
+              <div style="font-size:16px;font-weight:900;color:var(--green-l)">R$64</div>
+              <div style="font-size:10px;color:var(--muted)">CPA</div>
+              <div style="font-size:9px;color:var(--green-l)">🥇 menor</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(59,130,246,.08);border-radius:7px;border:1px solid rgba(59,130,246,.15)">
+              <div style="font-size:16px;font-weight:900;color:var(--green-l)">1.73%</div>
+              <div style="font-size:10px;color:var(--muted)">CTR</div>
+              <div style="font-size:9px;color:var(--green-l)">🥇 vídeo</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(59,130,246,.08);border-radius:7px;border:1px solid rgba(59,130,246,.15)">
+              <div style="font-size:16px;font-weight:900;color:#60a5fa">1.44%</div>
+              <div style="font-size:10px;color:var(--muted)">ThruPlay75</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);padding:7px 9px;background:rgba(59,130,246,.05);border-radius:7px;border-left:3px solid #3b82f6">
+            <strong style="color:var(--text)">L32:</strong> Melhor CPA de vídeo (R$64) + maior CTR. Testar em ABO amplo com budget ≥R$1.500.
+          </div>
+        </div>
+
+        <!-- V3 -->
+        <div class="card glow-p" style="margin-bottom:8px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+            <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#a855f7,#ec4899);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">🥉</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13px;font-weight:800;color:var(--text)">VD001_vtc_Imersão_L29</div>
+              <div style="font-size:10px;color:var(--muted);margin-top:1px">Ingresso · Teste Criativos + P-F PgV2 · versão base da série</div>
+            </div>
+            <span class="tag" style="background:rgba(59,130,246,.15);color:#60a5fa;flex-shrink:0">🎬 Vídeo</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px">
+            <div style="text-align:center;padding:7px 4px;background:rgba(168,85,247,.08);border-radius:7px;border:1px solid rgba(168,85,247,.15)">
+              <div style="font-size:16px;font-weight:900;color:#c084fc">7</div>
+              <div style="font-size:10px;color:var(--muted)">Compras</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(168,85,247,.08);border-radius:7px;border:1px solid rgba(168,85,247,.15)">
+              <div style="font-size:16px;font-weight:900;color:var(--amber)">R$113</div>
+              <div style="font-size:10px;color:var(--muted)">CPA</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(168,85,247,.08);border-radius:7px;border:1px solid rgba(168,85,247,.15)">
+              <div style="font-size:16px;font-weight:900;color:#c084fc">1.47%</div>
+              <div style="font-size:10px;color:var(--muted)">CTR</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(168,85,247,.08);border-radius:7px;border:1px solid rgba(168,85,247,.15)">
+              <div style="font-size:16px;font-weight:900;color:#c084fc">1.40%</div>
+              <div style="font-size:10px;color:var(--muted)">ThruPlay75</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);padding:7px 9px;background:rgba(168,85,247,.05);border-radius:7px;border-left:3px solid #a855f7">
+            <strong style="color:var(--text)">L32:</strong> Sólido em volume. Testar com variações de copy/hook para reduzir CPA para abaixo de R$90.
+          </div>
+        </div>
+
+        <!-- V4 -->
+        <div class="card" style="margin-bottom:8px;border-color:rgba(245,158,11,.2)">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+            <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#f59e0b,#fbbf24);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">4️⃣</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13px;font-weight:800;color:var(--text)">VD001_vtc_Venda_L28_inscricoes-abertas</div>
+              <div style="font-size:10px;color:var(--muted);margin-top:1px">Vendas · campanha Vendas – Abandono · maior CTR de todos os vídeos</div>
+            </div>
+            <span class="tag t-v" style="flex-shrink:0">Vendas</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px">
+            <div style="text-align:center;padding:7px 4px;background:rgba(245,158,11,.08);border-radius:7px;border:1px solid rgba(245,158,11,.15)">
+              <div style="font-size:16px;font-weight:900;color:var(--amber)">1</div>
+              <div style="font-size:10px;color:var(--muted)">Compras</div>
+              <div style="font-size:9px;color:var(--amber)">ROAS 12×</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(245,158,11,.08);border-radius:7px;border:1px solid rgba(245,158,11,.15)">
+              <div style="font-size:16px;font-weight:900;color:var(--green-l)">R$79</div>
+              <div style="font-size:10px;color:var(--muted)">CPA</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(245,158,11,.08);border-radius:7px;border:1px solid rgba(245,158,11,.15)">
+              <div style="font-size:16px;font-weight:900;color:var(--green-l)">3.13%</div>
+              <div style="font-size:10px;color:var(--muted)">CTR</div>
+              <div style="font-size:9px;color:var(--green-l)">🥇 total</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(245,158,11,.08);border-radius:7px;border:1px solid rgba(245,158,11,.15)">
+              <div style="font-size:16px;font-weight:900;color:var(--amber)">1.64%</div>
+              <div style="font-size:10px;color:var(--muted)">ThruPlay75</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);padding:7px 9px;background:rgba(245,158,11,.05);border-radius:7px;border-left:3px solid #f59e0b">
+            <strong style="color:var(--text)">L32:</strong> Maior CTR do L29 (3.13%) — reaproveitado de L28. Usar no fundo de funil com hook de urgência de abertura de inscrições.
+          </div>
+        </div>
+
+        <!-- V5 -->
+        <div class="card" style="margin-bottom:0">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+            <div style="width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">5️⃣</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13px;font-weight:800;color:var(--text)">VD006_vtc_Imersão_L29_</div>
+              <div style="font-size:10px;color:var(--muted);margin-top:1px">Ingresso · Teste Criativos + P-F PgV2 · CTR acima da média do L29</div>
+            </div>
+            <span class="tag" style="background:rgba(59,130,246,.15);color:#60a5fa;flex-shrink:0">🎬 Vídeo</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px">
+            <div style="text-align:center;padding:7px 4px;background:rgba(255,255,255,.04);border-radius:7px;border:1px solid var(--border)">
+              <div style="font-size:16px;font-weight:900;color:var(--dim)">2</div>
+              <div style="font-size:10px;color:var(--muted)">Compras</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(255,255,255,.04);border-radius:7px;border:1px solid var(--border)">
+              <div style="font-size:16px;font-weight:900;color:var(--amber)">R$123</div>
+              <div style="font-size:10px;color:var(--muted)">CPA</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(255,255,255,.04);border-radius:7px;border:1px solid var(--border)">
+              <div style="font-size:16px;font-weight:900;color:var(--dim)">1.68%</div>
+              <div style="font-size:10px;color:var(--muted)">CTR</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(255,255,255,.04);border-radius:7px;border:1px solid var(--border)">
+              <div style="font-size:16px;font-weight:900;color:var(--dim)">1.18%</div>
+              <div style="font-size:10px;color:var(--muted)">ThruPlay75</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);padding:7px 9px;background:rgba(255,255,255,.03);border-radius:7px;border-left:3px solid var(--muted)">
+            <strong style="color:var(--text)">L32:</strong> CTR sólido (1.68%) mas ThruPlay baixo — trabalhar o hook dos primeiros 3 segundos para aumentar retenção.
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ COLUNA IMAGEM ══ -->
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;padding:10px 14px;background:rgba(245,158,11,.07);border-radius:10px;border:1px solid rgba(245,158,11,.18)">
+          <span style="font-size:20px">🖼️</span>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:800;color:var(--amber)">Top 5 — Criativos de Imagem</div>
+            <div style="font-size:11px;color:var(--muted)">Ordenados por compras totais · métricas: Compras, CPA, CTR, CPM</div>
+          </div>
+        </div>
+
+        <!-- I1 -->
+        <div class="card glow-g" style="margin-bottom:8px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+            <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#10b981,#34d399);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">🥇</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13px;font-weight:800;color:var(--text)">[I]_Ingresso_L29_08</div>
+              <div style="font-size:10px;color:var(--muted);margin-top:1px">Teste Criativos (original) + cópias em 8+ ad sets · maior volume de imagem</div>
+            </div>
+            <span class="tag" style="background:rgba(245,158,11,.15);color:var(--amber);flex-shrink:0">🖼️ Imagem</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px">
+            <div style="text-align:center;padding:7px 4px;background:rgba(16,185,129,.08);border-radius:7px;border:1px solid rgba(16,185,129,.15)">
+              <div style="font-size:16px;font-weight:900;color:var(--green-l)">22</div>
+              <div style="font-size:10px;color:var(--muted)">Compras</div>
+              <div style="font-size:9px;color:var(--green-l)">🥇 imagem</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(16,185,129,.08);border-radius:7px;border:1px solid rgba(16,185,129,.15)">
+              <div style="font-size:16px;font-weight:900;color:var(--amber)">R$115</div>
+              <div style="font-size:10px;color:var(--muted)">CPA</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(16,185,129,.08);border-radius:7px;border:1px solid rgba(16,185,129,.15)">
+              <div style="font-size:16px;font-weight:900;color:var(--green-l)">0.82%</div>
+              <div style="font-size:10px;color:var(--muted)">CTR</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(16,185,129,.08);border-radius:7px;border:1px solid rgba(16,185,129,.15)">
+              <div style="font-size:16px;font-weight:900;color:var(--green-l)">R$46</div>
+              <div style="font-size:10px;color:var(--muted)">CPM</div>
+              <div style="font-size:9px;color:var(--green-l)">eficiente</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);padding:7px 9px;background:rgba(16,185,129,.05);border-radius:7px;border-left:3px solid #10b981">
+            <strong style="color:var(--text)">L32:</strong> Criativo de imagem mais distribuído do L29. CPM baixo (R$46) indica relevância alta. Usar como base em ABO de Ingresso.
+          </div>
+        </div>
+
+        <!-- I2 -->
+        <div class="card glow-b" style="margin-bottom:8px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+            <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#3b82f6,#60a5fa);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">🥈</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13px;font-weight:800;color:var(--text)">[I]_Ingresso_L29_12</div>
+              <div style="font-size:10px;color:var(--muted);margin-top:1px">Teste Criativos (original) + cópias em 7+ ad sets · série "Sobre Imersão"</div>
+            </div>
+            <span class="tag" style="background:rgba(245,158,11,.15);color:var(--amber);flex-shrink:0">🖼️ Imagem</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px">
+            <div style="text-align:center;padding:7px 4px;background:rgba(59,130,246,.08);border-radius:7px;border:1px solid rgba(59,130,246,.15)">
+              <div style="font-size:16px;font-weight:900;color:#60a5fa">16</div>
+              <div style="font-size:10px;color:var(--muted)">Compras</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(59,130,246,.08);border-radius:7px;border:1px solid rgba(59,130,246,.15)">
+              <div style="font-size:16px;font-weight:900;color:var(--amber)">R$146</div>
+              <div style="font-size:10px;color:var(--muted)">CPA</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(59,130,246,.08);border-radius:7px;border:1px solid rgba(59,130,246,.15)">
+              <div style="font-size:16px;font-weight:900;color:#60a5fa">0.56%</div>
+              <div style="font-size:10px;color:var(--muted)">CTR</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(59,130,246,.08);border-radius:7px;border:1px solid rgba(59,130,246,.15)">
+              <div style="font-size:16px;font-weight:900;color:#60a5fa">R$47</div>
+              <div style="font-size:10px;color:var(--muted)">CPM</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);padding:7px 9px;background:rgba(59,130,246,.05);border-radius:7px;border-left:3px solid #3b82f6">
+            <strong style="color:var(--text)">L32:</strong> Bom volume com CPM baixo mas CTR de 0.56% fraco. Testar novo headline/CTA na imagem para elevar CTR acima de 1%.
+          </div>
+        </div>
+
+        <!-- I3 -->
+        <div class="card glow-a" style="margin-bottom:8px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+            <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#f59e0b,#fbbf24);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">🥉</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13px;font-weight:800;color:var(--text)">Teste — [I]_Ingresso_L29_LEVA 2 - #05</div>
+              <div style="font-size:10px;color:var(--muted);margin-top:1px">P-F PgV2 + outros ad sets · série Leva 2 · melhor CTR de imagem</div>
+            </div>
+            <span class="tag" style="background:rgba(245,158,11,.15);color:var(--amber);flex-shrink:0">🖼️ Imagem</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px">
+            <div style="text-align:center;padding:7px 4px;background:rgba(245,158,11,.08);border-radius:7px;border:1px solid rgba(245,158,11,.15)">
+              <div style="font-size:16px;font-weight:900;color:var(--amber)">10</div>
+              <div style="font-size:10px;color:var(--muted)">Compras</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(245,158,11,.08);border-radius:7px;border:1px solid rgba(245,158,11,.15)">
+              <div style="font-size:16px;font-weight:900;color:var(--green-l)">R$89</div>
+              <div style="font-size:10px;color:var(--muted)">CPA</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(245,158,11,.08);border-radius:7px;border:1px solid rgba(245,158,11,.15)">
+              <div style="font-size:16px;font-weight:900;color:var(--amber)">0.87%</div>
+              <div style="font-size:10px;color:var(--muted)">CTR</div>
+              <div style="font-size:9px;color:var(--amber)">🥇 Leva2</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(245,158,11,.08);border-radius:7px;border:1px solid rgba(245,158,11,.15)">
+              <div style="font-size:16px;font-weight:900;color:var(--amber)">R$61</div>
+              <div style="font-size:10px;color:var(--muted)">CPM</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);padding:7px 9px;background:rgba(245,158,11,.05);border-radius:7px;border-left:3px solid #f59e0b">
+            <strong style="color:var(--text)">L32:</strong> CPA de R$89 — melhor eficiência da série Leva 2. Usar como criativo de entrada em novos ad sets de Ingresso.
+          </div>
+        </div>
+
+        <!-- I4 -->
+        <div class="card" style="margin-bottom:8px;border-color:rgba(16,185,129,.2)">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+            <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#10b981,#34d399);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">4️⃣</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13px;font-weight:800;color:var(--text)">Teste — [I]_Ingresso_L29_LEVA 2 - #04</div>
+              <div style="font-size:10px;color:var(--muted);margin-top:1px">Teste Criativos (Leva 2) · ROAS 4.32× no ad set principal — melhor ROAS de imagem</div>
+            </div>
+            <span class="tag" style="background:rgba(245,158,11,.15);color:var(--amber);flex-shrink:0">🖼️ Imagem</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px">
+            <div style="text-align:center;padding:7px 4px;background:rgba(16,185,129,.08);border-radius:7px;border:1px solid rgba(16,185,129,.15)">
+              <div style="font-size:16px;font-weight:900;color:var(--green-l)">7</div>
+              <div style="font-size:10px;color:var(--muted)">Compras</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(16,185,129,.08);border-radius:7px;border:1px solid rgba(16,185,129,.15)">
+              <div style="font-size:16px;font-weight:900;color:var(--green-l)">R$47</div>
+              <div style="font-size:10px;color:var(--muted)">CPA</div>
+              <div style="font-size:9px;color:var(--green-l)">2º menor</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(16,185,129,.08);border-radius:7px;border:1px solid rgba(16,185,129,.15)">
+              <div style="font-size:16px;font-weight:900;color:var(--green-l)">4.32×</div>
+              <div style="font-size:10px;color:var(--muted)">ROAS</div>
+              <div style="font-size:9px;color:var(--green-l)">🔥 imagem</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(16,185,129,.08);border-radius:7px;border:1px solid rgba(16,185,129,.15)">
+              <div style="font-size:16px;font-weight:900;color:var(--amber)">R$46</div>
+              <div style="font-size:10px;color:var(--muted)">CPM</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);padding:7px 9px;background:rgba(16,185,129,.05);border-radius:7px;border-left:3px solid #10b981">
+            <strong style="color:var(--text)">L32:</strong> Destaque oculto — ROAS 4.32× com CPA R$47. Escalar com prioridade em ABO de Ingresso; validar se ROAS se mantém acima de R$1.000 de budget.
+          </div>
+        </div>
+
+        <!-- I5 -->
+        <div class="card" style="margin-bottom:0">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+            <div style="width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">5️⃣</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13px;font-weight:800;color:var(--text)">[I]_Ingresso_L29_24</div>
+              <div style="font-size:10px;color:var(--muted);margin-top:1px">Teste Criativos · série "Fotos" · menor CPA de imagem do L29</div>
+            </div>
+            <span class="tag" style="background:rgba(245,158,11,.15);color:var(--amber);flex-shrink:0">🖼️ Imagem</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px">
+            <div style="text-align:center;padding:7px 4px;background:rgba(255,255,255,.04);border-radius:7px;border:1px solid var(--border)">
+              <div style="font-size:16px;font-weight:900;color:var(--dim)">1</div>
+              <div style="font-size:10px;color:var(--muted)">Compras</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(255,255,255,.04);border-radius:7px;border:1px solid var(--border)">
+              <div style="font-size:16px;font-weight:900;color:var(--green-l)">R$41</div>
+              <div style="font-size:10px;color:var(--muted)">CPA</div>
+              <div style="font-size:9px;color:var(--green-l)">🥇 menor</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(255,255,255,.04);border-radius:7px;border:1px solid var(--border)">
+              <div style="font-size:16px;font-weight:900;color:var(--dim)">1.33%</div>
+              <div style="font-size:10px;color:var(--muted)">CTR</div>
+            </div>
+            <div style="text-align:center;padding:7px 4px;background:rgba(255,255,255,.04);border-radius:7px;border:1px solid var(--border)">
+              <div style="font-size:16px;font-weight:900;color:var(--green-l)">R$36</div>
+              <div style="font-size:10px;color:var(--muted)">CPM</div>
+              <div style="font-size:9px;color:var(--green-l)">🥇 menor</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);padding:7px 9px;background:rgba(255,255,255,.03);border-radius:7px;border-left:3px solid var(--muted)">
+            <strong style="color:var(--text)">L32:</strong> Menor CPA (R$41) e menor CPM (R$36) de todas as imagens. Baixo volume — testar com budget maior para validar escala.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── GRÁFICOS ── -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-icon" style="background:rgba(59,130,246,.12)">📈</div>
+      <div>
+        <div class="sec-title">Análise Gráfica</div>
+        <div class="sec-desc">ROAS, CPA, distribuição de investimento e CTR por campanha</div>
+      </div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="chart-title">ROAS por Campanha</div>
+        <div class="chart-sub">Break-even = 1.0× · verde ≥1 · amarelo ≥0.5 · vermelho &lt;0.5</div>
+        <div class="chart-wrap" style="height:280px"><canvas id="roasChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="chart-title">CPA por Campanha (R$)</div>
+        <div class="chart-sub">Custo por aquisição · verde &lt;R$100 · amarelo &lt;R$200 · vermelho acima</div>
+        <div class="chart-wrap" style="height:280px"><canvas id="cpaChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="g2" style="margin-top:14px">
+      <div class="card">
+        <div class="chart-title">Distribuição do Investimento</div>
+        <div class="chart-sub">Total: R$13.250 · % por campanha</div>
+        <div class="chart-wrap" style="height:280px"><canvas id="spendChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="chart-title">CTR por Campanha (%)</div>
+        <div class="chart-sub">Taxa de cliques no link · maior = mais engajamento</div>
+        <div class="chart-wrap" style="height:280px"><canvas id="ctrChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ESTRATÉGIA & PÚBLICO ── -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-icon" style="background:rgba(168,85,247,.12)">⚙️</div>
+      <div>
+        <div class="sec-title">Análise por Estratégia, Público e Fase</div>
+        <div class="sec-desc">Comparativo entre abordagens de orçamento, segmentação e etapa do funil</div>
+      </div>
+    </div>
+
+    <div class="g3">
+      <!-- ESTRATÉGIA -->
+      <div class="card">
+        <div class="chart-title">💡 Por Estratégia de Orçamento</div>
+        <div class="chart-sub">ABO vs CBO vs Advantage+</div>
+        <div style="margin-top:14px">
+          <div class="phase-box" style="border-color:rgba(99,102,241,.25)">
+            <div class="phase-title"><span class="dot" style="background:#6366f1"></span>ABO – Ad Set Budget</div>
+            <div class="phase-row"><span class="pr-label">Campanhas</span><span class="pr-val">2</span></div>
+            <div class="phase-row"><span class="pr-label">Investimento</span><span class="pr-val">R$3.875</span></div>
+            <div class="phase-row"><span class="pr-label">Compras</span><span class="pr-val">45</span></div>
+            <div class="phase-row"><span class="pr-label">ROAS</span><span class="pr-val c-green">1.00× ✓</span></div>
+            <div class="phase-row"><span class="pr-label">CPA médio</span><span class="pr-val">R$86</span></div>
+          </div>
+          <div class="phase-box" style="border-color:rgba(59,130,246,.25)">
+            <div class="phase-title"><span class="dot" style="background:#3b82f6"></span>CBO – Campaign Budget</div>
+            <div class="phase-row"><span class="pr-label">Campanhas</span><span class="pr-val">4</span></div>
+            <div class="phase-row"><span class="pr-label">Investimento</span><span class="pr-val">R$8.890</span></div>
+            <div class="phase-row"><span class="pr-label">Compras</span><span class="pr-val">57</span></div>
+            <div class="phase-row"><span class="pr-label">ROAS</span><span class="pr-val c-red">0.28× ✗</span></div>
+            <div class="phase-row"><span class="pr-label">CPA médio</span><span class="pr-val">R$156</span></div>
+          </div>
+          <div class="phase-box" style="border-color:rgba(245,158,11,.25)">
+            <div class="phase-title"><span class="dot" style="background:#f59e0b"></span>Advantage+ (ADV+)</div>
+            <div class="phase-row"><span class="pr-label">Campanhas</span><span class="pr-val">1</span></div>
+            <div class="phase-row"><span class="pr-label">Investimento</span><span class="pr-val">R$485</span></div>
+            <div class="phase-row"><span class="pr-label">Compras</span><span class="pr-val">5</span></div>
+            <div class="phase-row"><span class="pr-label">ROAS</span><span class="pr-val c-red">0.16× ✗</span></div>
+            <div class="phase-row"><span class="pr-label">CPA médio</span><span class="pr-val">R$97</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PÚBLICO -->
+      <div class="card">
+        <div class="chart-title">👥 Por Tipo de Público</div>
+        <div class="chart-sub">Quente (retargeting) vs Frio (P-F) vs Amplo (teste)</div>
+        <div style="margin-top:14px">
+          <div class="phase-box" style="border-color:rgba(239,68,68,.25)">
+            <div class="phase-title"><span class="dot" style="background:#ef4444"></span>Quente / Retargeting</div>
+            <div class="phase-row"><span class="pr-label">Campanhas</span><span class="pr-val">2</span></div>
+            <div class="phase-row"><span class="pr-label">Investimento</span><span class="pr-val">R$1.876</span></div>
+            <div class="phase-row"><span class="pr-label">Compras</span><span class="pr-val">5</span></div>
+            <div class="phase-row"><span class="pr-label">ROAS</span><span class="pr-val c-green">1.06× ✓</span></div>
+            <div class="phase-row"><span class="pr-label">Obs.</span><span class="pr-val" style="font-size:11px;font-weight:400">Vendas puxou o ROAS</span></div>
+          </div>
+          <div class="phase-box" style="border-color:rgba(59,130,246,.25)">
+            <div class="phase-title"><span class="dot" style="background:#3b82f6"></span>Frio / Broad (P-F)</div>
+            <div class="phase-row"><span class="pr-label">Campanhas</span><span class="pr-val">2</span></div>
+            <div class="phase-row"><span class="pr-label">Investimento</span><span class="pr-val">R$5.999</span></div>
+            <div class="phase-row"><span class="pr-label">Compras</span><span class="pr-val">31</span></div>
+            <div class="phase-row"><span class="pr-label">ROAS</span><span class="pr-val c-red">0.27× ✗</span></div>
+            <div class="phase-row"><span class="pr-label">CPA médio</span><span class="pr-val">R$194</span></div>
+          </div>
+          <div class="phase-box" style="border-color:rgba(168,85,247,.25)">
+            <div class="phase-title"><span class="dot" style="background:#a855f7"></span>Amplo / Teste</div>
+            <div class="phase-row"><span class="pr-label">Campanhas</span><span class="pr-val">3</span></div>
+            <div class="phase-row"><span class="pr-label">Investimento</span><span class="pr-val">R$5.375</span></div>
+            <div class="phase-row"><span class="pr-label">Compras</span><span class="pr-val">71</span></div>
+            <div class="phase-row"><span class="pr-label">ROAS</span><span class="pr-val c-amber">0.53×</span></div>
+            <div class="phase-row"><span class="pr-label">CPA médio</span><span class="pr-val">R$76</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FASE DO FUNIL -->
+      <div class="card">
+        <div class="chart-title">🔄 Por Fase do Funil</div>
+        <div class="chart-sub">Ingresso (aquecimento) vs Vendas (fechamento)</div>
+        <div style="margin-top:14px">
+          <div class="phase-box" style="border-color:rgba(99,102,241,.25)">
+            <div class="phase-title"><span class="dot" style="background:#6366f1"></span>Ingresso — Aquecimento</div>
+            <div class="phase-row"><span class="pr-label">Período</span><span class="pr-val">16/10 – 03/11</span></div>
+            <div class="phase-row"><span class="pr-label">Campanhas</span><span class="pr-val">6</span></div>
+            <div class="phase-row"><span class="pr-label">Investimento</span><span class="pr-val">R$12.909</span></div>
+            <div class="phase-row"><span class="pr-label">% do Budget</span><span class="pr-val">97.4%</span></div>
+            <div class="phase-row"><span class="pr-label">Compras</span><span class="pr-val">105</span></div>
+            <div class="phase-row"><span class="pr-label">ROAS</span><span class="pr-val c-red">0.35× ✗</span></div>
+          </div>
+          <div class="phase-box" style="border-color:rgba(16,185,129,.25)">
+            <div class="phase-title"><span class="dot" style="background:#10b981"></span>Vendas — Fechamento</div>
+            <div class="phase-row"><span class="pr-label">Período</span><span class="pr-val">03/11 em diante</span></div>
+            <div class="phase-row"><span class="pr-label">Campanhas</span><span class="pr-val">1</span></div>
+            <div class="phase-row"><span class="pr-label">Investimento</span><span class="pr-val">R$341</span></div>
+            <div class="phase-row"><span class="pr-label">% do Budget</span><span class="pr-val">2.6%</span></div>
+            <div class="phase-row"><span class="pr-label">Compras</span><span class="pr-val">2</span></div>
+            <div class="phase-row"><span class="pr-label">ROAS</span><span class="pr-val c-green">5.65× 🔥</span></div>
+          </div>
+          <div class="alert al-a" style="margin-top:12px">
+            <div class="al-icon">⚠️</div>
+            <div>
+              <div class="al-title">Desequilíbrio crítico de budget</div>
+              <div class="al-body">97% no Ingresso (ROAS 0.35×) vs 2.6% em Vendas (ROAS 5.65×). Realocar 20–30% para Vendas pode multiplicar o retorno total.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FUNIL + INVEST vs RECEITA ── -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-icon" style="background:rgba(16,185,129,.12)">🎯</div>
+      <div>
+        <div class="sec-title">Funil de Conversão & Eficiência de Investimento</div>
+        <div class="sec-desc">Fluxo de usuários em cada etapa · Investimento × Receita gerada por campanha</div>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="chart-title">Funil Consolidado de Conversão</div>
+        <div class="chart-sub">Impressões → Cliques → Visitas LP → Compras</div>
+        <div class="chart-wrap" style="height:270px"><canvas id="funnelChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="chart-title">Investimento vs Receita por Campanha (R$)</div>
+        <div class="chart-sub">Roxo = gasto · Verde = receita atribuída</div>
+        <div class="chart-wrap" style="height:270px"><canvas id="svr"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TABELA COMPLETA ── -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-icon" style="background:rgba(99,102,241,.12)">📋</div>
+      <div>
+        <div class="sec-title">Detalhamento Completo das Campanhas</div>
+        <div class="sec-desc">Todas as métricas · ordenado por volume de compras</div>
+      </div>
+    </div>
+    <div class="card" style="padding:0">
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Campanha</th>
+              <th>Fase</th>
+              <th>Estratégia</th>
+              <th>Público</th>
+              <th>Início</th>
+              <th>Gasto R$</th>
+              <th>Compras</th>
+              <th>ROAS</th>
+              <th>CPA R$</th>
+              <th>Receita R$</th>
+              <th>Alcance</th>
+              <th>Freq.</th>
+              <th>CPM R$</th>
+              <th>CTR %</th>
+              <th>Cliques LP</th>
+              <th>Visitas LP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-name">Teste de Criativos</td>
+              <td><span class="tag t-i">Ingresso</span></td>
+              <td>ABO</td>
+              <td><span class="tag t-a">Amplo</span></td>
+              <td>16/10</td>
+              <td class="td-hi">3.533,52</td>
+              <td class="td-hi">43</td>
+              <td class="c-amber">0.56×</td>
+              <td class="c-green">82,17</td>
+              <td>1.962,60</td>
+              <td>12.561</td>
+              <td class="c-red">6.15</td>
+              <td>45,76</td>
+              <td>0.92%</td>
+              <td>709</td>
+              <td>568</td>
+            </tr>
+            <tr>
+              <td class="td-name">P-F Página V2</td>
+              <td><span class="tag t-i">Ingresso</span></td>
+              <td>CBO</td>
+              <td><span class="tag t-f">Frio</span></td>
+              <td>21/10</td>
+              <td class="td-hi">5.401,27</td>
+              <td class="td-hi">30</td>
+              <td class="c-red">0.30×</td>
+              <td class="c-amber">180,04</td>
+              <td>1.642,41</td>
+              <td>31.914</td>
+              <td>1.90</td>
+              <td>88,97</td>
+              <td>1.25%</td>
+              <td>761</td>
+              <td>548</td>
+            </tr>
+            <tr>
+              <td class="td-name">Teste de Páginas</td>
+              <td><span class="tag t-i">Ingresso</span></td>
+              <td>CBO</td>
+              <td><span class="tag t-a">Amplo</span></td>
+              <td>20/10</td>
+              <td class="td-hi">1.356,31</td>
+              <td class="td-hi">23</td>
+              <td class="c-amber">0.59×</td>
+              <td class="c-green">58,97 🥇</td>
+              <td>805,10</td>
+              <td>8.948</td>
+              <td>2.95</td>
+              <td>51,44</td>
+              <td>1.06%</td>
+              <td>279</td>
+              <td>180</td>
+            </tr>
+            <tr>
+              <td class="td-name">P-F V2 ADV+</td>
+              <td><span class="tag t-i">Ingresso</span></td>
+              <td><span class="tag t-adv">ADV+</span></td>
+              <td><span class="tag t-a">Amplo</span></td>
+              <td>29/10</td>
+              <td class="td-hi">485,38</td>
+              <td class="td-hi">5</td>
+              <td class="c-red">0.16×</td>
+              <td class="c-green">97,08</td>
+              <td>76,34</td>
+              <td>3.629</td>
+              <td>1.66</td>
+              <td>80,69</td>
+              <td>1.26%</td>
+              <td>76</td>
+              <td>57</td>
+            </tr>
+            <tr>
+              <td class="td-name">Audiência Quente</td>
+              <td><span class="tag t-i">Ingresso</span></td>
+              <td>CBO</td>
+              <td><span class="tag t-q">Quente</span></td>
+              <td>20/10</td>
+              <td class="td-hi">1.534,42</td>
+              <td class="td-hi">3</td>
+              <td class="c-red">0.04× ⚠️</td>
+              <td class="c-red">511,47</td>
+              <td>60,44</td>
+              <td>11.605</td>
+              <td>2.79</td>
+              <td>47,45</td>
+              <td>0.71%</td>
+              <td>230</td>
+              <td>188</td>
+            </tr>
+            <tr>
+              <td class="td-name">Vendas – Abandono</td>
+              <td><span class="tag t-v">Vendas</span></td>
+              <td>ABO</td>
+              <td><span class="tag t-q">Quente</span></td>
+              <td>03/11</td>
+              <td class="td-hi">341,20</td>
+              <td class="td-hi">2</td>
+              <td class="c-green">5.65× 🔥</td>
+              <td class="c-amber">170,60</td>
+              <td>1.928,89</td>
+              <td>1.657</td>
+              <td>2.68</td>
+              <td>76,83</td>
+              <td>2.00%</td>
+              <td>89</td>
+              <td>69</td>
+            </tr>
+            <tr>
+              <td class="td-name">P-F Página V3</td>
+              <td><span class="tag t-i">Ingresso</span></td>
+              <td>CBO</td>
+              <td><span class="tag t-f">Frio</span></td>
+              <td>24/10</td>
+              <td class="td-hi">597,93</td>
+              <td class="td-hi">1</td>
+              <td class="c-red">0.001× ✗</td>
+              <td class="c-red">597,93</td>
+              <td>0,56</td>
+              <td>4.210</td>
+              <td>1.48</td>
+              <td>96,25</td>
+              <td>0.92%</td>
+              <td>57</td>
+              <td>48</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── INSIGHTS ── -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-icon" style="background:rgba(16,185,129,.12)">💡</div>
+      <div>
+        <div class="sec-title">Insights & Diagnóstico Especializado</div>
+        <div class="sec-desc">Análise de performance para decisões no próximo lançamento</div>
+      </div>
+    </div>
+
+    <div class="g2">
+      <div>
+        <div class="alert al-g">
+          <div class="al-icon">🔥</div>
+          <div>
+            <div class="al-title">Retargeting na fase de Vendas é o maior ROI do lançamento</div>
+            <div class="al-body">A campanha "Vendas – Abandono" gerou ROAS 5.65× com apenas R$341 investidos (2.6% do budget). Com pouquíssimo investimento, produziu R$1.929 de receita atribuída. No próximo lançamento escale o budget de retargeting na janela de vendas para pelo menos 15–20% do total.</div>
+          </div>
+        </div>
+        <div class="alert al-g">
+          <div class="al-icon">✅</div>
+          <div>
+            <div class="al-title">Teste de Criativos e Páginas: melhor CPA no topo do funil</div>
+            <div class="al-body">As campanhas de teste geraram CPA de R$59–82, muito abaixo da média geral (R$124). A abordagem de testar criativos e páginas no início do aquecimento é validada e deve ser escalada no L32. O criativo vencedor do "Teste de Criativos" gerou 40% das compras da fase Ingresso.</div>
+          </div>
+        </div>
+        <div class="alert al-b">
+          <div class="al-icon">💡</div>
+          <div>
+            <div class="al-title">ABO superou CBO: ROAS 1.0× vs 0.28×</div>
+            <div class="al-body">Campanhas com estrutura ABO (Ad Set Budget Optimization) retornaram 1.0× de ROAS contra apenas 0.28× das campanhas CBO. O ABO permite que conjuntos de anúncios individuais competam diretamente, otimizando melhor entre públicos e criativos. Considere ABO como padrão no L32.</div>
+          </div>
+        </div>
+        <div class="alert al-b">
+          <div class="al-icon">📊</div>
+          <div>
+            <div class="al-title">CTR das P-F e ADV+ foi alto — problema está na LP ou público</div>
+            <div class="al-body">P-F V2 (1.25%) e ADV+ (1.26%) tiveram os maiores CTRs, indicando criativos relevantes. Porém o ROAS foi baixo (0.30× e 0.16×). O gargalo está na landing page ou na correspondência entre criativo e público. Teste variações de LP especificamente para esse segmento frio.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="alert al-r">
+          <div class="al-icon">🚨</div>
+          <div>
+            <div class="al-title">Audiência Quente no Ingresso foi um erro estratégico caro</div>
+            <div class="al-body">A campanha "Audiência Quente" queimou R$1.534 para gerar apenas 3 compras (CPA R$511, ROAS 0.04×). Público quente com criativo de Ingresso não funciona — sem urgência criada, o público quente ignora. Evite segmentar públicos quentes com criativos de topo de funil. Reserve-os para janelas de venda.</div>
+          </div>
+        </div>
+        <div class="alert al-r">
+          <div class="al-icon">❌</div>
+          <div>
+            <div class="al-title">Página V3 falhou completamente — descontinue</div>
+            <div class="al-body">Com 1 única compra em R$598 de gasto e ROAS de 0.001×, a Página V3 não converte. CPM de R$96 (maior de todas as campanhas) indica problema de relevância do anúncio junto ao público segmentado. Não utilize essa versão de LP em lançamentos futuros.</div>
+          </div>
+        </div>
+        <div class="alert al-a">
+          <div class="al-icon">⚠️</div>
+          <div>
+            <div class="al-title">Frequência 6.15× no Teste de Criativos indica fadiga de anúncio</div>
+            <div class="al-body">A campanha de Teste de Criativos exibiu 6.15× para o mesmo público (bem acima das outras campanhas, que ficaram em 1.5–3×). Alta frequência aumenta CPC e reduz CTR progressivamente. Para o próximo lançamento: expanda o público-alvo ou rotacione criativos para manter frequência abaixo de 4×.</div>
+          </div>
+        </div>
+        <div class="alert al-a">
+          <div class="al-icon">📅</div>
+          <div>
+            <div class="al-title">ROAS geral 0.49× — verificar se há vendas não rastreadas</div>
+            <div class="al-body">O lançamento registrou ROAS abaixo do break-even. Porém, lançamentos PBL (Produto Baseado em Lista) frequentemente têm parte das vendas feitas via Whatsapp ou checkout alternativo, sem rastreamento pelo pixel. Verifique se todas as vendas estão sendo atribuídas corretamente ao Meta Ads antes de concluir que o lançamento não foi lucrativo.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PLANO PRÓXIMO LANÇAMENTO ── -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-icon" style="background:rgba(251,191,36,.12)">🚀</div>
+      <div>
+        <div class="sec-title">Plano Estratégico para o L32</div>
+        <div class="sec-desc">O que manter, evitar e explorar baseado nos dados do L29</div>
+      </div>
+    </div>
+
+    <div class="g3">
+      <div class="card glow-g">
+        <div class="chart-title">✅ O que Repetir e Escalar</div>
+        <div class="chart-sub">Estratégias validadas pelo L29</div>
+        <div style="margin-top:16px">
+          <div class="check-item">
+            <div class="check-dot" style="background:rgba(16,185,129,.15);color:var(--green-l)">✓</div>
+            <div class="check-text">Estrutura ABO para campanhas de Ingresso — melhor controle e ROAS 1.0× comprovado</div>
+          </div>
+          <div class="check-item">
+            <div class="check-dot" style="background:rgba(16,185,129,.15);color:var(--green-l)">✓</div>
+            <div class="check-text">Retargeting de abandono na fase de Vendas com budget significativo (15–20% do total)</div>
+          </div>
+          <div class="check-item">
+            <div class="check-dot" style="background:rgba(16,185,129,.15);color:var(--green-l)">✓</div>
+            <div class="check-text">Teste de criativos no início do aquecimento — método de menor CPA (R$82)</div>
+          </div>
+          <div class="check-item">
+            <div class="check-dot" style="background:rgba(16,185,129,.15);color:var(--green-l)">✓</div>
+            <div class="check-text">Página V2 como landing page padrão — validada com mais de 73 compras totais</div>
+          </div>
+          <div class="check-item">
+            <div class="check-dot" style="background:rgba(16,185,129,.15);color:var(--green-l)">✓</div>
+            <div class="check-text">Separar criativos por fase: Ingresso (educativo/gancho) vs Vendas (urgência/oferta)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card glow-r">
+        <div class="chart-title">❌ O que Eliminar</div>
+        <div class="chart-sub">Estratégias que drenaram budget no L29</div>
+        <div style="margin-top:16px">
+          <div class="check-item">
+            <div class="check-dot" style="background:rgba(239,68,68,.15);color:var(--red)">✗</div>
+            <div class="check-text">Página V3 — CPM mais alto, ROAS de 0.001×, sem evidência de conversão</div>
+          </div>
+          <div class="check-item">
+            <div class="check-dot" style="background:rgba(239,68,68,.15);color:var(--red)">✗</div>
+            <div class="check-text">Público quente com criativo de Ingresso — CPA R$511, desperdiça audiência valiosa</div>
+          </div>
+          <div class="check-item">
+            <div class="check-dot" style="background:rgba(239,68,68,.15);color:var(--red)">✗</div>
+            <div class="check-text">Concentrar +95% do budget na fase de Ingresso — desequilíbrio fatal de ROI</div>
+          </div>
+          <div class="check-item">
+            <div class="check-dot" style="background:rgba(239,68,68,.15);color:var(--red)">✗</div>
+            <div class="check-text">Frequência acima de 5× sem rotação de criativos — fadiga e custo crescente</div>
+          </div>
+          <div class="check-item">
+            <div class="check-dot" style="background:rgba(239,68,68,.15);color:var(--red)">✗</div>
+            <div class="check-text">CBO com múltiplos conjuntos concorrentes sem diferenciação clara de público</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card glow-a">
+        <div class="chart-title">💡 Oportunidades para L32</div>
+        <div class="chart-sub">Alavancas ainda não exploradas no L29</div>
+        <div style="margin-top:16px">
+          <div class="check-item">
+            <div class="check-dot" style="background:rgba(245,158,11,.15);color:var(--amber)">→</div>
+            <div class="check-text">Criar lookalike 1–3% dos compradores do L29 — público mais qualificado para Ingresso</div>
+          </div>
+          <div class="check-item">
+            <div class="check-dot" style="background:rgba(245,158,11,.15);color:var(--amber)">→</div>
+            <div class="check-text">Escalar Teste de Páginas com mais variações — menor CPA e escalável</div>
+          </div>
+          <div class="check-item">
+            <div class="check-dot" style="background:rgba(245,158,11,.15);color:var(--amber)">→</div>
+            <div class="check-text">Adicionar campanha de remarketing de engajadores (Reels, Stories, página) durante Ingresso</div>
+          </div>
+          <div class="check-item">
+            <div class="check-dot" style="background:rgba(245,158,11,.15);color:var(--amber)">→</div>
+            <div class="check-text">Configurar UTMs e rastreio avançado para dados demográficos (idade, gênero, dispositivo)</div>
+          </div>
+          <div class="check-item">
+            <div class="check-dot" style="background:rgba(245,158,11,.15);color:var(--amber)">→</div>
+            <div class="check-text">Testar campanhas de vídeo com ThruPlay como objetivo — 5.136 ThruPlays registrados no L29</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="text-align:center;padding:20px 0 32px;border-top:1px solid var(--border)">
+    <div style="font-size:12px;color:var(--muted)">Dashboard PFS · Lançamento #29 · Meta Ads · Período: Out/2025 – Abr/2026</div>
+    <div style="font-size:11px;color:var(--muted);margin-top:4px;opacity:.55">Análise especializada em performance de lançamentos · Gerado por Claude Code</div>
+  </div>
+
+</main>
+
+<!-- ════════════════════════════════════════
+     SCRIPTS / CHARTS
+════════════════════════════════════════ -->
+<script>
+  const C = {
+    labels: ['Teste\nCriativos','Teste\nPáginas','Aud.\nQuente','P-F\nPg V2','P-F\nPg V3','P-F V2\nADV+','Vendas\nAbandono'],
+    spend:    [3533.52, 1356.31, 1534.42, 5401.27, 597.93, 485.38, 341.20],
+    purchases:[43, 23, 3, 30, 1, 5, 2],
+    roas:     [0.5554, 0.5936, 0.0394, 0.3041, 0.0009, 0.1573, 5.6531],
+    cpa:      [82.17, 58.97, 511.47, 180.04, 597.93, 97.08, 170.60],
+    ctr:      [0.918251, 1.058061, 0.711194, 1.253583, 0.917579, 1.263508, 2.004053],
+    revenue:  [1962.60, 805.10, 60.44, 1642.41, 0.56, 76.34, 1928.89],
+  };
+
+  const palette = ['#6366f1','#3b82f6','#ef4444','#10b981','#f59e0b','#a855f7','#34d399'];
+
+  Chart.defaults.color = '#64748b';
+  Chart.defaults.font.family = 'Inter, sans-serif';
+  Chart.defaults.font.size = 12;
+
+  const gridOpts = { color: 'rgba(255,255,255,0.045)', drawBorder: false };
+  const ticksOpts = { color: '#64748b' };
+
+  /* ── ROAS ── */
+  new Chart(document.getElementById('roasChart'), {
+    type: 'bar',
+    data: {
+      labels: C.labels,
+      datasets: [{
+        data: C.roas,
+        backgroundColor: C.roas.map(v => v >= 1 ? 'rgba(16,185,129,.8)' : v >= 0.5 ? 'rgba(245,158,11,.8)' : 'rgba(239,68,68,.8)'),
+        borderRadius: 7, borderSkipped: false,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: c => ` ROAS: ${c.raw.toFixed(3)}×` } }
+      },
+      scales: {
+        x: { grid: gridOpts, ticks: { ...ticksOpts, maxRotation: 25, font:{ size:11 } } },
+        y: { grid: gridOpts, ticks: { ...ticksOpts, callback: v => v+'×' }, beginAtZero: true,
+          afterBuildTicks: axis => { axis.ticks.push({ value: 1 }); } },
+      }
+    }
+  });
+
+  /* ── CPA ── */
+  new Chart(document.getElementById('cpaChart'), {
+    type: 'bar',
+    data: {
+      labels: C.labels,
+      datasets: [{
+        data: C.cpa,
+        backgroundColor: C.cpa.map(v => v < 100 ? 'rgba(16,185,129,.8)' : v < 200 ? 'rgba(245,158,11,.8)' : 'rgba(239,68,68,.8)'),
+        borderRadius: 7, borderSkipped: false,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: c => ` CPA: R$${c.raw.toFixed(2)}` } }
+      },
+      scales: {
+        x: { grid: gridOpts, ticks: { ...ticksOpts, maxRotation: 25, font:{ size:11 } } },
+        y: { grid: gridOpts, ticks: { ...ticksOpts, callback: v => 'R$'+v }, beginAtZero: true }
+      }
+    }
+  });
+
+  /* ── SPEND DONUT ── */
+  new Chart(document.getElementById('spendChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Teste Criativos','Teste Páginas','Aud. Quente','P-F Pg V2','P-F Pg V3','P-F V2 ADV+','Vendas Abnd.'],
+      datasets: [{
+        data: C.spend,
+        backgroundColor: palette,
+        borderColor: '#111827',
+        borderWidth: 3,
+        hoverOffset: 10
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      cutout: '62%',
+      plugins: {
+        legend: {
+          position: 'right',
+          labels: { color: '#94a3b8', boxWidth: 11, boxHeight: 11, padding: 10, font:{ size:11 } }
+        },
+        tooltip: { callbacks: { label: c => ` R$${c.raw.toFixed(2)} (${((c.raw/13250.03)*100).toFixed(1)}%)` } }
+      }
+    }
+  });
+
+  /* ── CTR ── */
+  new Chart(document.getElementById('ctrChart'), {
+    type: 'bar',
+    data: {
+      labels: C.labels,
+      datasets: [{
+        data: C.ctr,
+        backgroundColor: palette.map(p => p + 'cc'),
+        borderRadius: 7, borderSkipped: false,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: c => ` CTR: ${c.raw.toFixed(2)}%` } }
+      },
+      scales: {
+        x: { grid: gridOpts, ticks: { ...ticksOpts, maxRotation: 25, font:{ size:11 } } },
+        y: { grid: gridOpts, ticks: { ...ticksOpts, callback: v => v+'%' }, beginAtZero: true }
+      }
+    }
+  });
+
+  /* ── FUNIL ── */
+  new Chart(document.getElementById('funnelChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Impressões','Cliques LP','Visitas LP','Compras'],
+      datasets: [{
+        data: [213295, 2201, 1658, 107],
+        backgroundColor: ['rgba(99,102,241,.75)','rgba(59,130,246,.75)','rgba(16,185,129,.75)','rgba(251,191,36,.9)'],
+        borderRadius: 8, borderSkipped: false,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      indexAxis: 'y',
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: c => ` ${c.raw.toLocaleString('pt-BR')}` } }
+      },
+      scales: {
+        x: { grid: gridOpts, ticks: { ...ticksOpts, callback: v => v>=1000 ? (v/1000).toFixed(0)+'k' : v } },
+        y: { grid: { display: false }, ticks: ticksOpts }
+      }
+    }
+  });
+
+  /* ── SPEND vs REVENUE ── */
+  new Chart(document.getElementById('svr'), {
+    type: 'bar',
+    data: {
+      labels: ['Teste\nCriativos','Teste\nPáginas','Aud.\nQuente','P-F\nPg V2','P-F\nPg V3','P-F V2\nADV+','Vendas\nAbnd.'],
+      datasets: [
+        {
+          label: 'Investimento (R$)',
+          data: C.spend,
+          backgroundColor: 'rgba(99,102,241,.75)',
+          borderRadius: 5,
+        },
+        {
+          label: 'Receita Atribuída (R$)',
+          data: C.revenue,
+          backgroundColor: 'rgba(16,185,129,.75)',
+          borderRadius: 5,
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { labels: { color: '#94a3b8', boxWidth: 11, boxHeight: 11 } },
+        tooltip: { callbacks: { label: c => ` ${c.dataset.label.split(' ')[0]}: R$${c.raw.toFixed(2)}` } }
+      },
+      scales: {
+        x: { grid: gridOpts, ticks: { ...ticksOpts, maxRotation: 25, font:{ size:11 } } },
+        y: { grid: gridOpts, ticks: { ...ticksOpts, callback: v => 'R$'+v.toLocaleString('pt-BR') }, beginAtZero: true }
+      }
+    }
+  });
+
+  /* ── CREATIVE DATA ── */
+  const CR = {
+    labelsOrdered: ['P-F V2\nADV+', 'Vendas\nAbnd.', 'Teste\nPáginas', 'P-F\nPg V2', 'Teste\nCriat.', 'Aud.\nQuente', 'P-F\nPg V3'],
+    scores:        [75, 70, 66, 60, 45, 10, 9],
+    thruplayRate:  [1.78, 3.04, 1.39, 3.52, 0.02, 4.22, 2.45],
+    lpConvRate:    [7.57, 12.78, 1.60, 5.47, 2.08, 8.77, 2.90],
+  };
+
+  /* ── CREATIVE SCORE BAR ── */
+  new Chart(document.getElementById('creativeScoreChart'), {
+    type: 'bar',
+    data: {
+      labels: CR.labelsOrdered,
+      datasets: [{
+        data: CR.scores,
+        backgroundColor: CR.scores.map(v => v >= 60 ? 'rgba(16,185,129,.82)' : v >= 40 ? 'rgba(245,158,11,.82)' : 'rgba(239,68,68,.82)'),
+        borderRadius: 7, borderSkipped: false,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: c => ` Score: ${c.raw}/100` } }
+      },
+      scales: {
+        x: { grid: gridOpts, ticks: { ...ticksOpts, maxRotation: 20, font:{ size:11 } } },
+        y: { grid: gridOpts, ticks: ticksOpts, min: 0, max: 100, beginAtZero: true }
+      }
+    }
+  });
+
+  /* ── RADAR MULTIDIMENSIONAL ── */
+  new Chart(document.getElementById('radarChart'), {
+    type: 'radar',
+    data: {
+      labels: ['Retenção Vídeo', 'Hook (CTR)', 'Conv LP→Venda', 'Eficiência CPA', 'Engajamento'],
+      datasets: [
+        {
+          label: 'ADV+ 🥇',
+          data: [100, 42.8, 64.1, 92.8, 73.2],
+          backgroundColor: 'rgba(16,185,129,.12)',
+          borderColor: '#10b981',
+          pointBackgroundColor: '#10b981',
+          borderWidth: 2.5, pointRadius: 4,
+        },
+        {
+          label: 'Vendas Abnd.',
+          data: [57.9, 100, 11.6, 79.3, 100],
+          backgroundColor: 'rgba(59,130,246,.10)',
+          borderColor: '#3b82f6',
+          pointBackgroundColor: '#3b82f6',
+          borderWidth: 2, pointRadius: 4,
+        },
+        {
+          label: 'Teste Páginas',
+          data: [71.9, 26.8, 100, 100, 29.9],
+          backgroundColor: 'rgba(168,85,247,.10)',
+          borderColor: '#a855f7',
+          pointBackgroundColor: '#a855f7',
+          borderWidth: 2, pointRadius: 4,
+        },
+        {
+          label: 'Aud. Quente 💀',
+          data: [32.6, 0, 0, 16.0, 0],
+          backgroundColor: 'rgba(239,68,68,.07)',
+          borderColor: 'rgba(239,68,68,.5)',
+          pointBackgroundColor: '#ef4444',
+          borderWidth: 1.5, borderDash: [5, 3], pointRadius: 4,
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          labels: { color: '#94a3b8', boxWidth: 10, boxHeight: 10, padding: 10, font:{ size:11 } }
+        },
+        tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.raw.toFixed(0)}/100` } }
+      },
+      scales: {
+        r: {
+          grid: { color: 'rgba(255,255,255,.055)' },
+          angleLines: { color: 'rgba(255,255,255,.055)' },
+          pointLabels: { color: '#64748b', font:{ size:10.5 } },
+          ticks: { display: false, stepSize: 25 },
+          min: 0, max: 100,
+        }
+      }
+    }
+  });
+
+  /* ── THRUPLAY RATE ── */
+  new Chart(document.getElementById('thruplayChart'), {
+    type: 'bar',
+    data: {
+      labels: C.labels,
+      datasets: [{
+        data: CR.thruplayRate,
+        backgroundColor: CR.thruplayRate.map(v => v >= 3.5 ? 'rgba(16,185,129,.85)' : v >= 2 ? 'rgba(245,158,11,.8)' : 'rgba(239,68,68,.8)'),
+        borderRadius: 6, borderSkipped: false,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: c => ` ThruPlay Rate: ${c.raw.toFixed(2)}%` } }
+      },
+      scales: {
+        x: { grid: gridOpts, ticks: { ...ticksOpts, maxRotation: 25, font:{ size:11 } } },
+        y: { grid: gridOpts, ticks: { ...ticksOpts, callback: v => v+'%' }, beginAtZero: true }
+      }
+    }
+  });
+
+  /* ── LP CONV RATE ── */
+  new Chart(document.getElementById('lpConvChart'), {
+    type: 'bar',
+    data: {
+      labels: C.labels,
+      datasets: [{
+        data: CR.lpConvRate,
+        backgroundColor: CR.lpConvRate.map(v => v >= 7 ? 'rgba(16,185,129,.85)' : v >= 4 ? 'rgba(245,158,11,.8)' : 'rgba(239,68,68,.8)'),
+        borderRadius: 6, borderSkipped: false,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: c => ` Conv LP→Venda: ${c.raw.toFixed(2)}%` } }
+      },
+      scales: {
+        x: { grid: gridOpts, ticks: { ...ticksOpts, maxRotation: 25, font:{ size:11 } } },
+        y: { grid: gridOpts, ticks: { ...ticksOpts, callback: v => v+'%' }, beginAtZero: true }
+      }
+    }
+  });
+</script>
+</body>
+</html>
